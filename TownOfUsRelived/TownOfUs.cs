@@ -22,13 +22,13 @@ using Reactor.Utilities;
 
 namespace TownOfUs
 {
-    [BepInPlugin(Id, "Town Of Us", VersionString)]
+    [BepInPlugin(Id, "Town Of Us Relived", VersionString)]
     [BepInDependency(ReactorPlugin.Id)]
     [BepInDependency(SubmergedCompatibility.SUBMERGED_GUID, BepInDependency.DependencyFlags.SoftDependency)]
     [ReactorModFlags(Reactor.Networking.ModFlags.RequireOnAllClients)]
     public class TownOfUs : BasePlugin
     {
-        public const string Id = "io.github.scaredsmods.townofus";
+        public const string Id = "io.github.scaredsmods.townofusrelived";
         public const string VersionString = "1.0.0";
         public static Version Version = Version.Parse(VersionString);
         public const string VersionTag = "<color=#ff33fc></color>";
@@ -126,6 +126,7 @@ namespace TownOfUs
         public static Sprite ZoomMinusButton;
         public static Sprite ZoomPlusActiveButton;
         public static Sprite ZoomMinusActiveButton;
+        
 
         public static Vector3 ButtonPosition { get; private set; } = new Vector3(2.6f, 0.7f, -9f);
 
@@ -142,10 +143,11 @@ namespace TownOfUs
         public override void Load()
         {
             RuntimeLocation = Path.GetDirectoryName(Assembly.GetAssembly(typeof(TownOfUs)).Location);
-            ReactorCredits.Register<TownOfUs>(ReactorCredits.AlwaysShow);
+            
             System.Console.WriteLine("000.000.000.000/000000000000000000");
+            System.Console.WriteLine("Internal Version: " + Constants.GetBroadcastVersion());
 
-            _harmony = new Harmony("io.github.scaredsmods.townofus");
+            _harmony = new Harmony("io.github.scaredsmods.townofusrelived");
 
             Generate.GenerateAll();
 

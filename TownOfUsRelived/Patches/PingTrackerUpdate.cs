@@ -15,19 +15,19 @@ namespace TownOfUs
         [HarmonyPostfix]
         public static void Postfix(PingTracker __instance)
         {
+            
             var position = __instance.GetComponent<AspectPosition>();
-            position.Alignment = AspectPosition.EdgeAlignments.LeftBottom;
             position.DistanceFromEdge = new Vector3(0.5f, 1.25f, 0.0f);
+            position.Alignment = AspectPosition.EdgeAlignments.LeftBottom;
             position.AdjustPosition();
 
             __instance.text.text =
-                "<color=#00FF00FF>TownOfUs v" + TownOfUs.VersionString + "</color>\n" +
-                $"Ping: {AmongUsClient.Instance.Ping}ms\n" +
+                "<color=#0774f0>TownOfUs v" + TownOfUs.VersionString + "</color>\n" +
+                $"<color=#0774f0>Ping: {AmongUsClient.Instance.Ping}ms</color>\n" +
                 (!MeetingHud.Instance
-                    ? "<color=#00FF00FF>Modded By: ScaredRabbitNL</color>\n" : "") +
-                (AmongUsClient.Instance.GameState != InnerNet.InnerNetClient.GameStates.Started
-                    ? "<color=#00FF00FF>Formerly: Donners, Term,-H,</color>\n"
-                    + "<color=#00FF00FF>MyDragonBreath, Slushiegoose & Polus.gg</color>" : "");
+                    ? 
+                    "<color=#0774f0>Modded By: ScaredRabbitNL</color>\n" : "") +
+                    "<color=#00FF00FF>Formerly: Donners, Term,-H,</color>\n<color=#00FF00FF>MyDragonBreath, Slushiegoose & Polus.gg</color>";
         }
     }
 }
